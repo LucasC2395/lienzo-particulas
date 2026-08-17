@@ -52,8 +52,24 @@ function animar() {
   requestAnimationFrame(animar);
 }
 
+function dibujarEstatico() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (const p of particulas) {
+    dibujarParticula(p);
+  }
+}
+
 window.addEventListener("resize", redimensionar);
 
 redimensionar();
 inicializarParticulas();
-animar();
+
+const prefiereMenosMovimiento = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (prefiereMenosMovimiento) {
+  dibujarEstatico();
+} else {
+  animar();
+}
